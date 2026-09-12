@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "PR To Invoice"
+  },
+  "ui5AppDetails": {
+    "appId": "zmmindreport"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_89DADBEC78256FC37F535D073AB058F38D3D9E3D_TM",
+    "semanticObject": "ZMM_IND_REP1",
+    "action": "display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_89DADBEC78256FC37F535D073AB058F38D3D9E3D_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "PR To Invoice"
+      }
+    }
+  ]
+}

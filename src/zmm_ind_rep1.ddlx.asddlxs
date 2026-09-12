@@ -1,0 +1,243 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo: {
+  typeName: 'PR to Invoice',
+  typeNamePlural: 'PR to Invoice',
+
+  title: {
+    type: #STANDARD,
+    value: 'PurchaseRequisition'
+  },
+
+  description: {
+    type: #STANDARD,
+    value: 'PurchaseOrderItemText'
+  },
+
+  typeImageUrl: 'sap-icon://sales-order'
+}
+
+annotate entity ZMM_IND_REP1 with
+{
+  @UI.facet: [
+    {
+      id: 'PRToInvoiceReport',
+      purpose: #STANDARD,
+      type: #COLLECTION,
+      label: 'PR to Invoice Report',
+      position: 10
+    },
+    {
+      id: 'PurchaseRequisitionInfo',
+      parentId: 'PRToInvoiceReport',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'PurchaseRequisitionInfo',
+      label: 'Purchase Requisition Details',
+      position: 10
+    },
+    {
+      id: 'PurchaseOrderInfo',
+      parentId: 'PRToInvoiceReport',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'PurchaseOrderInfo',
+      label: 'Purchase Order Details',
+      position: 20
+    },
+    {
+      id: 'GRNQCInfo',
+      parentId: 'PRToInvoiceReport',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'GRNQCInfo',
+      label: 'GRN and QC Details',
+      position: 30
+    },
+    {
+      id: 'DeliveryStatusInfo',
+      parentId: 'PRToInvoiceReport',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'DeliveryStatusInfo',
+      label: 'Delivery and Status Details',
+      position: 40
+    },
+    {
+      id: 'OrganizationInfo',
+      parentId: 'PRToInvoiceReport',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'OrganizationInfo',
+      label: 'Organization Details',
+      position: 50
+    }
+  ]
+
+
+  @EndUserText.label: 'Company Code'
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem:       [{ label: 'Company Code', position: 10, importance: #HIGH }]
+  @UI.identification: [{ position: 10 }]
+  @UI.fieldGroup:     [{ qualifier: 'OrganizationInfo', label: 'Company Code', position: 10 }]
+  CompanyCode;
+
+
+  @EndUserText.label: 'Purchase Requisition'
+  @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem:       [{ label: 'Purchase Requisition', position: 20, importance: #HIGH }]
+  @UI.identification: [{ position: 20 }]
+  @UI.fieldGroup:     [{ qualifier: 'PurchaseRequisitionInfo', label: 'Purchase Requisition', position: 10 }]
+  PurchaseRequisition;
+
+
+  @EndUserText.label: 'Purchase Requisition Item'
+  @UI.lineItem:       [{ label: 'Purchase Requisition Item', position: 30, importance: #HIGH }]
+  @UI.identification: [{ position: 30 }]
+  @UI.fieldGroup:     [{ qualifier: 'PurchaseRequisitionInfo', label: 'Purchase Requisition Item', position: 20 }]
+  PurchaseRequisitionItem;
+
+
+  @EndUserText.label: 'Material'
+  @UI.lineItem:       [{ label: 'Material', position: 40, importance: #HIGH }]
+  @UI.identification: [{ position: 40 }]
+  @UI.fieldGroup:     [{ qualifier: 'PurchaseRequisitionInfo', label: 'Material', position: 30 }]
+  Material;
+
+
+  @EndUserText.label: 'Description'
+  @UI.lineItem:       [{ label: 'Description', position: 50, importance: #HIGH }]
+  @UI.identification: [{ position: 50 }]
+  @UI.fieldGroup:     [{ qualifier: 'PurchaseRequisitionInfo', label: 'Description', position: 40 }]
+  PurchaseOrderItemText;
+
+
+  @EndUserText.label: 'Purchase Order'
+  @UI.lineItem:       [{ label: 'Purchase Order', position: 60, importance: #HIGH }]
+  @UI.identification: [{ position: 60 }]
+  @UI.fieldGroup:     [{ qualifier: 'PurchaseOrderInfo', label: 'Purchase Order', position: 10 }]
+  PurchaseOrder;
+
+
+  @EndUserText.label: 'Purchase Order Item'
+  @UI.lineItem:       [{ label: 'Purchase Order Item', position: 70, importance: #HIGH }]
+  @UI.identification: [{ position: 70 }]
+  @UI.fieldGroup:     [{ qualifier: 'PurchaseOrderInfo', label: 'Purchase Order Item', position: 20 }]
+  PurchaseOrderItem;
+
+
+  @EndUserText.label: 'GRN No.'
+  @UI.lineItem:       [{ label: 'GRN No.', position: 80, importance: #HIGH }]
+  @UI.identification: [{ position: 80 }]
+  @UI.fieldGroup:     [{ qualifier: 'GRNQCInfo', label: 'GRN No.', position: 10 }]
+  PurchasingHistoryDocument;
+
+
+  @EndUserText.label: 'GRN Item No.'
+  @UI.lineItem:       [{ label: 'GRN Item No.', position: 90, importance: #HIGH }]
+  @UI.identification: [{ position: 90 }]
+  @UI.fieldGroup:     [{ qualifier: 'GRNQCInfo', label: 'GRN Item No.', position: 20 }]
+  PurchasingHistoryDocumentItem;
+
+
+  @EndUserText.label: 'GRN Date'
+  @UI.lineItem:       [{ label: 'GRN Date', position: 100, importance: #HIGH }]
+  @UI.identification: [{ position: 100 }]
+  @UI.fieldGroup:     [{ qualifier: 'GRNQCInfo', label: 'GRN Date', position: 30 }]
+  PostingDate;
+
+
+  @EndUserText.label: 'GRN Qty.'
+  @UI.lineItem:       [{ label: 'GRN Qty.', position: 110, importance: #HIGH }]
+  @UI.identification: [{ position: 110 }]
+  @UI.fieldGroup:     [{ qualifier: 'GRNQCInfo', label: 'GRN Qty.', position: 40 }]
+  Quantity;
+
+
+  @EndUserText.label: 'QC Status'
+  @UI.lineItem:       [{ label: 'QC Status', position: 120, importance: #HIGH }]
+  @UI.identification: [{ position: 120 }]
+  @UI.fieldGroup:     [{ qualifier: 'GRNQCInfo', label: 'QC Status', position: 50 }]
+  InspectionLotUsageDecisionCode;
+
+
+  @EndUserText.label: 'Plant'
+  @UI.selectionField: [{ position: 30 }]
+  @UI.lineItem:       [{ label: 'Plant', position: 140, importance: #HIGH }]
+  @UI.identification: [{ position: 140 }]
+  @UI.fieldGroup:     [{ qualifier: 'OrganizationInfo', label: 'Plant', position: 20 }]
+  Plant;
+
+
+  @EndUserText.label: 'Creation Date'
+  @UI.lineItem:       [{ label: 'Creation Date', position: 150, importance: #HIGH }]
+  @UI.identification: [{ position: 150 }]
+  @UI.fieldGroup:     [{ qualifier: 'PurchaseRequisitionInfo', label: 'Creation Date', position: 50 }]
+  PurReqCreationDate;
+
+
+  @EndUserText.label: 'Requisition Type'
+  @UI.lineItem:       [{ label: 'Requisition Type', position: 180, importance: #HIGH }]
+  @UI.identification: [{ position: 180 }]
+  @UI.fieldGroup:     [{ qualifier: 'PurchaseRequisitionInfo', label: 'Requisition Type', position: 60 }]
+  PurchaseRequisitionType;
+
+
+  @EndUserText.label: 'Delivery Date'
+  @UI.lineItem:       [{ label: 'Delivery Date', position: 190, importance: #HIGH }]
+  @UI.identification: [{ position: 190 }]
+  @UI.fieldGroup:     [{ qualifier: 'DeliveryStatusInfo', label: 'Delivery Date', position: 10 }]
+  DeliveryDate;
+
+
+  @EndUserText.label: 'Planned Delivery Duration'
+  @UI.lineItem:       [{ label: 'Planned Delivery Duration', position: 200, importance: #HIGH }]
+  @UI.identification: [{ position: 200 }]
+  @UI.fieldGroup:     [{ qualifier: 'DeliveryStatusInfo', label: 'Planned Delivery Duration', position: 20 }]
+  MaterialPlannedDeliveryDurn;
+
+
+  @EndUserText.label: 'Requisition Status'
+  @UI.lineItem:       [{ label: 'Requisition Status', position: 210, importance: #HIGH }]
+  @UI.identification: [{ position: 210 }]
+  @UI.fieldGroup:     [{ qualifier: 'DeliveryStatusInfo', label: 'Requisition Status', position: 30 }]
+  PurchaseRequisitionStatus;
+
+
+  @EndUserText.label: 'Material Group'
+  @UI.selectionField: [{ position: 40 }]
+  @UI.lineItem:       [{ label: 'Material Group', position: 220, importance: #HIGH }]
+  @UI.identification: [{ position: 220 }]
+  @UI.fieldGroup:     [{ qualifier: 'PurchaseRequisitionInfo', label: 'Material Group', position: 70 }]
+  MaterialGroup;
+
+
+  @EndUserText.label: 'Requested Quantity'
+  @UI.lineItem:       [{ label: 'Requested Quantity', position: 240, importance: #HIGH }]
+  @UI.identification: [{ position: 240 }]
+  @UI.fieldGroup:     [{ qualifier: 'PurchaseRequisitionInfo', label: 'Requested Quantity', position: 80 }]
+  RequestedQuantity;
+
+
+  @EndUserText.label: 'Purchase Organization'
+  @UI.selectionField: [{ position: 50 }]
+  @UI.lineItem:       [{ label: 'Purchase Organization', position: 250, importance: #HIGH }]
+  @UI.identification: [{ position: 250 }]
+  @UI.fieldGroup:     [{ qualifier: 'OrganizationInfo', label: 'Purchase Organization', position: 30 }]
+  PurchasingOrganization;
+
+
+  @EndUserText.label: 'PO Status'
+  @UI.lineItem:       [{ label: 'PO Status', position: 270, importance: #HIGH }]
+  @UI.identification: [{ position: 270 }]
+  @UI.fieldGroup:     [{ qualifier: 'DeliveryStatusInfo', label: 'PO Status', position: 40 }]
+  Status;
+
+
+  @EndUserText.label: 'PR Status'
+  @UI.lineItem:       [{ label: 'PR Status', position: 280, importance: #HIGH }]
+  @UI.identification: [{ position: 280 }]
+  @UI.fieldGroup:     [{ qualifier: 'DeliveryStatusInfo', label: 'PR Status', position: 50 }]
+  PRStatus;
+
+}
