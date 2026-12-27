@@ -154,12 +154,6 @@ annotate entity ZMM_IND_REP1 with
   Quantity;
 
 
-  @EndUserText.label: 'QC Status'
-  @UI.lineItem:       [{ label: 'QC Status', position: 120, importance: #HIGH }]
-  @UI.identification: [{ position: 120 }]
-  @UI.fieldGroup:     [{ qualifier: 'GRNQCInfo', label: 'QC Status', position: 50 }]
-  InspectionLotUsageDecisionCode;
-
 
   @EndUserText.label: 'Plant'
   @UI.selectionField: [{ position: 30 }]
@@ -190,19 +184,6 @@ annotate entity ZMM_IND_REP1 with
   DeliveryDate;
 
 
-  @EndUserText.label: 'Planned Delivery Duration'
-  @UI.lineItem:       [{ label: 'Planned Delivery Duration', position: 200, importance: #HIGH }]
-  @UI.identification: [{ position: 200 }]
-  @UI.fieldGroup:     [{ qualifier: 'DeliveryStatusInfo', label: 'Planned Delivery Duration', position: 20 }]
-  MaterialPlannedDeliveryDurn;
-
-
-  @EndUserText.label: 'Requisition Status'
-  @UI.lineItem:       [{ label: 'Requisition Status', position: 210, importance: #HIGH }]
-  @UI.identification: [{ position: 210 }]
-  @UI.fieldGroup:     [{ qualifier: 'DeliveryStatusInfo', label: 'Requisition Status', position: 30 }]
-  PurchaseRequisitionStatus;
-
 
   @EndUserText.label: 'Material Group'
   @UI.selectionField: [{ position: 40 }]
@@ -219,25 +200,25 @@ annotate entity ZMM_IND_REP1 with
   RequestedQuantity;
 
 
-  @EndUserText.label: 'Purchase Organization'
-  @UI.selectionField: [{ position: 50 }]
-  @UI.lineItem:       [{ label: 'Purchase Organization', position: 250, importance: #HIGH }]
-  @UI.identification: [{ position: 250 }]
-  @UI.fieldGroup:     [{ qualifier: 'OrganizationInfo', label: 'Purchase Organization', position: 30 }]
-  PurchasingOrganization;
+  @EndUserText.label: 'MIRO No.'
+  @UI.lineItem:       [{ label: 'MIRO No.', position: 245, importance: #HIGH }]
+  @UI.identification: [{ position: 245 }]
+  @UI.fieldGroup:     [{ qualifier: 'GRNQCInfo', label: 'MIRO No.', position: 60 }]
+  mirono;
 
 
-  @EndUserText.label: 'PO Status'
-  @UI.lineItem:       [{ label: 'PO Status', position: 270, importance: #HIGH }]
-  @UI.identification: [{ position: 270 }]
-  @UI.fieldGroup:     [{ qualifier: 'DeliveryStatusInfo', label: 'PO Status', position: 40 }]
-  Status;
+  @EndUserText.label: 'MIRO Date'
+  @UI.lineItem:       [{ label: 'MIRO Date', position: 246, importance: #HIGH }]
+  @UI.identification: [{ position: 246 }]
+  @UI.fieldGroup:     [{ qualifier: 'GRNQCInfo', label: 'MIRO Date', position: 70 }]
+  mirodate;
 
 
-  @EndUserText.label: 'PR Status'
-  @UI.lineItem:       [{ label: 'PR Status', position: 280, importance: #HIGH }]
-  @UI.identification: [{ position: 280 }]
-  @UI.fieldGroup:     [{ qualifier: 'DeliveryStatusInfo', label: 'PR Status', position: 50 }]
-  PRStatus;
+  @EndUserText.label: 'Supplier Invoice No.'
+  @UI.lineItem:       [{ label: 'Supplier Invoice No.', position: 247, importance: #HIGH }]
+  @UI.identification: [{ position: 247 }]
+  @UI.fieldGroup:     [{ qualifier: 'GRNQCInfo', label: 'Supplier Invoice No.', position: 80 }]
+  VendorInvoiceNo;
+
 
 }

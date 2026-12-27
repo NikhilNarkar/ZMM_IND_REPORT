@@ -1,4 +1,8 @@
 @EndUserText.label: 'indent register'
 define service Zsd_ind_rep1 {
   expose ZMM_IND_REP1;
+  expose ZMM_IND_COMPCODE_VH;
+  expose ZMM_IND_PR_VH;
+  expose ZMM_IND_PLANT_VH;
+  expose ZMM_IND_MATGRP_VH;
 }

@@ -5,64 +5,39 @@
 @EndUserText.label: 'indent register'
 @Metadata.ignorePropagatedAnnotations: true
 @Metadata.allowExtensions: true
+@Search.searchable: true
 define view ZMM_IND_REP1
 
   as select from    I_PurchaseRequisitionAPI01     as e
 
     left outer join I_PurchaseRequisitionItemAPI01 as d on d.PurchaseRequisition = e.PurchaseRequisition
 
-
     left outer join I_PurchaseOrderItemAPI01       as a on  a.PurchaseRequisition     = d.PurchaseRequisition
                                                         and a.PurchaseRequisitionItem = d.PurchaseRequisitionItem
 
-
-
     left outer join I_PurchaseOrderHistoryAPI01    as b
-
-    //    on  b.PurchasingHistoryDocument  = a.PurchaseOrder
-
                                                         on  b.PurchaseOrder             = a.PurchaseOrder
                                                         and b.PurchaseOrderItem         = a.PurchaseOrderItem
-
-
-
-
-    // and a.PurchaseRequisition is not initial
-
                                                         and b.PurchasingHistoryCategory = 'E'
 
-
-    left outer join ZMM_INDGRN_REPORT1             as c on  c.PurchaseOrder        = a.PurchaseOrder
+    left outer join ZMM_INDGRN_REPORTS             as c on  c.PurchaseOrder        = a.PurchaseOrder
                                                         and c.PurchaseOrderItem    = a.PurchaseOrderItem
-    //                                                         c.PurchaseOrder = a.PurchaseOrder
-    //                                                 and c.PurchaseOrderItem = b.PurchaseOrderItem
                                                         and c.MaterialDocument     = b.PurchasingHistoryDocument
                                                         and c.MaterialDocumentItem = b.PurchasingHistoryDocumentItem
                                                         and c.MaterialDocumentYear = b.PurchasingHistoryDocumentYear
 
+    left outer join ZMM_IND_MIRO                   as m on  m.PurchaseOrder               = b.PurchaseOrder
+                                                        and m.PurchaseOrderItem           = b.PurchaseOrderItem
+                                                        and m.ReferenceDocument           = b.PurchasingHistoryDocument
+                                                        and m.ReferenceDocumentFiscalYear = b.PurchasingHistoryDocumentYear
+                                                        and m.ReferenceDocumentItem       = b.PurchasingHistoryDocumentItem
 
-  // left outer join I_PurchaseRequisitionAPI01     as e on e.PurchaseRequisition = a.PurchaseRequisition
-
-
+    left outer join ZMM_IND_MIRO_PO                as mp on  mp.PurchaseOrder     = a.PurchaseOrder
+                                                         and mp.PurchaseOrderItem = a.PurchaseOrderItem
 
 {
-      //
-//  key coalesce( a.PurchaseOrder, 'NA' )       as PurchaseOrder,
-//  key coalesce( a.PurchaseOrderItem, '0000' ) as PurchaseOrderItem,
-//      /* PR Keys */
-//  key d.PurchaseRequisition,
-//  key d.PurchaseRequisitionItem,
-//      //
-//      //  key a.PurchaseOrder,
-//      //  key a.PurchaseOrderItem,
-//      //  key a.PurchaseRequisition,
-//  key a.CompanyCode,
-//      //  key a.PurchaseRequisitionItem,
-//  key b.PurchasingHistoryDocument,
-//  key b.PurchasingHistoryDocumentItem,
-//  key c.MaterialDocument,
-//  key c.MaterialDocumentItem,
-//  key c.MaterialDocumentYear,
+      @Consumption.valueHelpDefinition: [{ entity: { name: 'ZMM_IND_PR_VH', element: 'PurchaseRequisition' } }]
+      @Search.defaultSearchElement: true
   key d.PurchaseRequisition,
   key d.PurchaseRequisitionItem,
 
@@ -79,17 +54,18 @@ define view ZMM_IND_REP1
 
       /* Fields */
 
+      @Consumption.valueHelpDefinition: [{ entity: { name: 'ZMM_IND_COMPCODE_VH', element: 'CompanyCode' } }]
       coalesce( a.CompanyCode, '' )                      as CompanyCode,
-
 
       a.Material,
       a.PurchaseOrderItemText,
       d.PurchasingOrganization,
+
+      @Consumption.valueHelpDefinition: [{ entity: { name: 'ZMM_IND_PLANT_VH', element: 'Plant' } }]
       d.Plant,
+
       d.PurReqCreationDate,
-      //      c.PostingDate,
       b.PostingDate,
-      //      c.QuantityInEntryUnit,
       b.PurchaseOrderQuantityUnit,
       @Semantics.quantity.unitOfMeasure:'PurchaseOrderQuantityUnit'
       b.Quantity,
@@ -98,10 +74,25 @@ define view ZMM_IND_REP1
       d.DeliveryDate,
       d.MaterialPlannedDeliveryDurn,
       d.PurchaseRequisitionStatus,
+
+      @Consumption.valueHelpDefinition: [{ entity: { name: 'ZMM_IND_MATGRP_VH', element: 'MaterialGroup' } }]
       d.MaterialGroup,
+
       a.OrderQuantity,
       @Semantics.quantity.unitOfMeasure:'PurchaseOrderQuantityUnit'
       d.RequestedQuantity,
+
+      m.MiroNo,
+      m.MiroDate,
+      m.VendorInvoiceNo,
+      m.MiroQtyUnit,
+      @Semantics.quantity.unitOfMeasure:'MiroQtyUnit'
+      m.MiroQty,
+
+      // Pending Qty = PO Order Qty - total MIRO Qty of the PO item
+      cast( a.OrderQuantity as abap.dec( 13, 3 ) )
+        - coalesce( cast( mp.TotalMiroQty as abap.dec( 13, 3 ) ), cast( 0 as abap.dec( 13, 3 ) ) )
+                                                          as PendingQty,
 
       case
             when a.PurchasingDocumentDeletionCode <> '' then 'Deleted'
@@ -113,10 +104,7 @@ define view ZMM_IND_REP1
        else ''
       end                                     as PRStatus
 
-
-
 }
-//where a.PurchaseRequisition is not initial
 where
   d.PurchaseRequisition is not initial
 
@@ -133,34 +121,22 @@ select from       I_PurchaseRequisitionAPI01     as e
                                                       and b.PurchaseOrderItem         = a.PurchaseOrderItem
                                                       and b.PurchasingHistoryCategory = 'E'
 
-
-  left outer join ZMM_INDGRN_REPORT1             as c on  c.PurchaseOrder        = a.PurchaseOrder
+  left outer join ZMM_INDGRN_REPORTS             as c on  c.PurchaseOrder        = a.PurchaseOrder
                                                       and c.PurchaseOrderItem    = a.PurchaseOrderItem
                                                       and c.MaterialDocument     = b.PurchasingHistoryDocument
                                                       and c.MaterialDocumentItem = b.PurchasingHistoryDocumentItem
                                                       and c.MaterialDocumentYear = b.PurchasingHistoryDocumentYear
 
+  left outer join ZMM_IND_MIRO                   as m on  m.PurchaseOrder               = b.PurchaseOrder
+                                                      and m.PurchaseOrderItem           = b.PurchaseOrderItem
+                                                      and m.ReferenceDocument           = b.PurchasingHistoryDocument
+                                                      and m.ReferenceDocumentFiscalYear = b.PurchasingHistoryDocumentYear
+                                                      and m.ReferenceDocumentItem       = b.PurchasingHistoryDocumentItem
 
+  left outer join ZMM_IND_MIRO_PO                as mp on  mp.PurchaseOrder     = a.PurchaseOrder
+                                                       and mp.PurchaseOrderItem = a.PurchaseOrderItem
 
 {
-      //  key a.PurchaseOrder,
-      //  key a.PurchaseOrderItem,
-      //  key d.PurchaseRequisition,
-      /* PO Keys */
-//  key coalesce( a.PurchaseOrder, 'NA' )       as PurchaseOrder,
-//  key coalesce( a.PurchaseOrderItem, '0000' ) as PurchaseOrderItem,
-//
-//      /* PR Keys */
-//  key d.PurchaseRequisition,
-//  key d.PurchaseRequisitionItem,
-//  key a.CompanyCode,
-//      //  key d.PurchaseRequisitionItem,
-//  key b.PurchasingHistoryDocument,
-//  key b.PurchasingHistoryDocumentItem,
-//
-//  key c.MaterialDocument,
-//  key c.MaterialDocumentItem,
-//  key c.MaterialDocumentYear,
   key d.PurchaseRequisition,
   key d.PurchaseRequisitionItem,
 
@@ -183,9 +159,7 @@ select from       I_PurchaseRequisitionAPI01     as e
       d.PurchasingOrganization,
       d.Plant,
       d.PurReqCreationDate,
-      //      c.PostingDate,
       b.PostingDate,
-      //      c.QuantityInEntryUnit,
       b.PurchaseOrderQuantityUnit,
       b.Quantity,
       c.InspectionLotUsageDecisionCode,
@@ -196,6 +170,16 @@ select from       I_PurchaseRequisitionAPI01     as e
       d.MaterialGroup,
       a.OrderQuantity,
       d.RequestedQuantity,
+
+      m.MiroNo,
+      m.MiroDate,
+      m.VendorInvoiceNo,
+      m.MiroQtyUnit,
+      m.MiroQty,
+
+      cast( a.OrderQuantity as abap.dec( 13, 3 ) )
+        - coalesce( cast( mp.TotalMiroQty as abap.dec( 13, 3 ) ), cast( 0 as abap.dec( 13, 3 ) ) )
+                                                          as PendingQty,
 
       case
          when a.PurchasingDocumentDeletionCode <> '' then 'Deleted'
@@ -208,7 +192,5 @@ select from       I_PurchaseRequisitionAPI01     as e
       end                                     as PRStatus
 
 }
-
-//where a.PurchaseRequisition is not initial
 where
   d.PurchaseRequisition is not initial

@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "PR To Invoice"
+  },
+  "ui5AppDetails": {
+    "appId": "zmmprinvrep"
+  },
+  "navigation": {
+    "targetMappingId": "ZMM_PR_INV_REP_UI5R_TM",
+    "semanticObject": "zmm_pr_inv_rep",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "ZMM_PR_INV_REP_UI5R_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "PR To Invoice",
+        "icon": "sap-icon://journey-change"
+      }
+    }
+  ]
+}
